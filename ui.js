@@ -3,13 +3,17 @@
   const core = globalThis.BossGreetingCore;
   const byId = id => document.getElementById(id);
 
+  // Keep the popup's SVG paths inline. External <use> references can hold
+  // Edge's native popup at readyState "interactive" while it is still hidden.
+  const randomIcon = '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h2c5 0 7 12 12 12h4m-3-3 3 3-3 3M3 18h2c2 0 3-1 4.5-3M14 9c1.5-2 2-3 4-3h3m-3-3 3 3-3 3"/></svg>';
+
   // Only static controls go into this template. All user text uses textContent or value.
   byId("controls").innerHTML = `<section class="panel modes" aria-labelledby="mode-title">
         <h2 id="mode-title">开场方式</h2>
         <div class="choices" role="radiogroup" aria-labelledby="mode-title">
-          <label><svg class="icon" aria-hidden="true"><use href="icons.svg#greetingOnly"/></svg>仅称呼<input type="radio" name="mode" value="greetingOnly"></label>
-          <label><svg class="icon" aria-hidden="true"><use href="icons.svg#fixed"/></svg>固定一句<input type="radio" name="mode" value="fixed"></label>
-          <label><svg class="icon" aria-hidden="true"><use href="icons.svg#random"/></svg>随机一句<input type="radio" name="mode" value="random"></label>
+          <label><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 6 0 0 1 15 0"/></svg>仅称呼<input type="radio" name="mode" value="greetingOnly"></label>
+          <label><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 11c0 4-3 7-7 7H9l-5 3v-9C4 7 7 4 12 4s8 3 8 7Zm-12 0h8"/></svg>固定一句<input type="radio" name="mode" value="fixed"></label>
+          <label>${randomIcon}随机一句<input type="radio" name="mode" value="random"></label>
         </div>
         <div id="fixed-wrap" hidden><label for="fixed-phrase">固定使用</label><select id="fixed-phrase"></select></div>
         <p class="small" id="hint"></p>
@@ -18,7 +22,7 @@
         <p class="small delivery-warning" id="delivery-status"></p>
       </section>
       <section class="panel preview" aria-labelledby="preview-title">
-        <div class="row-head"><h2 id="preview-title">草稿预览</h2><button class="link" type="button" id="next" hidden><svg class="icon" aria-hidden="true"><use href="icons.svg#random"/></svg>换一句</button></div>
+        <div class="row-head"><h2 id="preview-title">草稿预览</h2><button class="link" type="button" id="next" hidden>${randomIcon}换一句</button></div>
         <div class="sample"><p id="preview-text" aria-live="polite"></p></div>
         <p class="small">X 代表联系人姓名的第一个字。</p>
       </section>
