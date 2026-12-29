@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>安装与使用 · BOSS 直聘沟通称呼填充</title>
+  <link rel="icon" href="icon-32.png">
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    body { max-width: 980px; padding: 0 24px 36px; margin: auto; font-size: 16px; line-height: 1.8; }
+    header, nav { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 22px; }
+    header { justify-content: space-between; padding: 20px 0; font-size: 14px; }
+    h1 { font-size: 20px; }
+    h2 { font-size: 22px; margin-bottom: 12px; }
+    h2 span { color: var(--accent); margin-right: 12px; }
+    section { border-top: 1px solid var(--line); padding: 26px 0; }
+    p + p, li + li { margin-top: 8px; }
+    ol, ul { padding-left: 1.4em; margin: 0; }
+    code { background: #e0efec; padding: 2px 6px; border-radius: 5px; user-select: all; }
+    figure { margin: 18px 0 0; position: relative; outline: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    img { display: block; width: 100%; }
+    i { position: absolute; border: 2px solid #c64b1e; border-radius: 7px; }
+    i[data-step]::after { content: attr(data-step); position: absolute; right: 100%; top: 50%; transform: translate(-4px,-50%); background: #ba411c; color: white; font: bold clamp(10px,1.5vw,14px)/1.6 Arial; width: 1.6em; border-radius: 50%; text-align: center; }
+    #open { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+    #open div { flex: 1 1 380px; }
+    #open figure { flex: 0 1 300px; margin: 0; }
+    .note { border-left: 3px solid #bf621e; background: #fff5e7; padding: 10px 14px; margin-top: 16px; }
+    #terms { font-size: 14px; color: #465c61; }
+    #terms h2, strong { color: var(--ink); }
+    #terms a { display: inline; text-decoration: underline; text-underline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>BOSS 直聘沟通称呼填充</h1>
+    <nav><a href="#install">安装</a><a href="#open">打开设置</a><a href="#phrases">话术</a><a href="#chat">发起沟通</a><a href="#terms">使用声明</a></nav>
+  </header>
+  <main>
+    <section id="install">
+      <h2><span>01</span>安装到电脑端 Edge</h2>
+      <p>将 ZIP 解压到固定位置，在地址栏输入 <code>edge://extensions</code> 并回车。若已安装旧版，请先记下话术并停用旧版。</p>
+      <ol>
+        <li>打开左下角的<b>开发人员模式</b>。</li>
+        <li>点击右上方的<b>加载解压缩的扩展</b>。</li>
+        <li>选择直接包含 <code>manifest.json</code> 的文件夹，然后刷新已打开的 BOSS 直聘职位页。</li>
+      </ol>
+      <figure>
+        <img src="guide/install.png" alt="Edge 扩展管理页，左下角为开发人员模式，右上方为加载解压缩的扩展">
+        <i data-step="1" style="left:3.3%;top:85.2%;width:19.1%;height:7.8%"></i>
+        <i data-step="2" style="left:64%;top:19.8%;width:12.2%;height:8.3%"></i>
+      </figure>
+    </section>
+    <section id="open">
+      <div>
+        <h2><span>02</span>打开弹窗和设置页</h2>
+        <p>点 Edge 右上角的<b>扩展</b>（拼图图标），再点「<b>BOSS 直聘沟通称呼填充</b>」。弹窗里可以改称呼、切换开场方式，设置会自动保存。</p>
+        <p>点弹窗底部的<b>管理话术和偏好</b>，即可打开完整设置页。也可在扩展管理页找到本扩展，点<b>详细信息 → 扩展选项</b>。</p>
+        <p>假设对方姓谭，默认填入「谭经理，」。后缀改成「老师」就填「谭老师，」，留空则填「谭，」。</p>
+        <p class="note"><strong>默认只填草稿。</strong>勾选并确认自动发送后，点击「立即沟通」就可能直接发出开场消息，哪怕只有称呼。</p>
+      </div>
+      <figure>
+        <img src="guide/popup.png" alt="扩展弹窗默认仅填称呼，管理话术和偏好按钮在底部">
+        <i style="left:3.6%;top:80%;width:92.8%;height:10.9%"></i>
+      </figure>
+    </section>
+    <section id="phrases">
+      <h2><span>03</span>选择是否追加话术</h2>
+      <p>点<b>添加话术</b>，只写逗号后面的内容。勾选且有正文的话术才会参与选择。取消勾选会保留正文。</p>
+      <ul>
+        <li><b>仅称呼</b>　即使有可用话术，也只填称呼和逗号。</li>
+        <li><b>固定一句</b>　在「固定使用」中选定一条。未选或所选话术不可用时，只填称呼。</li>
+        <li><b>随机一句</b>　默认等概率抽取。「偏好」和「优先」的抽中机会分别是「普通」的 2 倍和 3 倍。概率自动计算，「恢复等权」会保留正文和勾选状态。</li>
+      </ul>
+      <figure>
+        <img src="guide/options.png" alt="随机一句示例，两条话术分别设为偏好和普通，抽中概率为 66.7% 和 33.3%">
+        <i style="left:52.5%;top:2.6%;width:11.7%;height:8.2%"></i>
+      </figure>
+    </section>
+    <section id="chat">
+      <h2><span>04</span>从职位页发起沟通</h2>
+      <p>选好职位，点「<b>立即沟通</b>」。在同一标签页进入聊天后，扩展用当前联系人姓名的首字生成称呼，光标停在草稿末尾。已有草稿不会被覆盖。</p>
+      <p>目前仅识别 2 至 4 个汉字的姓名。复姓、昵称可能导致称呼不合适，发送前请核对收件人和内容。</p>
+    </section>
+    <section id="terms">
+      <h2>使用声明</h2>
+      <p><strong>功能范围</strong>　本扩展与 BOSS 直聘无官方关联。推荐职位可能与个人意向不符。为减少误投，本扩展不自动选岗或投递简历。请逐条阅读职位描述，自主决定是否联系。</p>
+      <p><strong>版权与授权</strong>　© 2026 CSDN 用户 2302_79035550。本项目原创代码及文档版权归作者所有，第三方名称与标识归各自权利人所有。仅允许个人出于非商业学习、研究与交流目的使用和修改源码，须保留署名及版权信息。</p>
+      <p><strong>禁止行为</strong>　禁止商用牟利、二次售卖或嵌入付费产品及服务。请遵守平台规则，禁止批量骚扰或滥用他人信息。</p>
+      <p><strong>数据处理</strong>　设置和话术保存在当前浏览器。扩展不另存联系人姓名或聊天记录，写入聊天框的内容由网站处理。</p>
+      <p><strong>免责声明</strong>　软件按「原样」提供，不保证识别准确或持续可用。使用者自行承担操作风险和相关法律责任。在法律允许的范围内，作者不对使用本软件导致的故障、误发、账号受限等损失承担责任。</p>
+      <p>如有侵权，请联系作者。<a href="https://blog.csdn.net/2302_79035550" target="_blank" rel="noopener noreferrer">作者的 CSDN 博客</a></p>
+    </section>
+  </main>
+</body>
+</html>

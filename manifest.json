@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "BOSS 直聘沟通称呼填充",
+  "version": "2.0.3",
+  "description": "在 BOSS 直聘点击「立即沟通」后填写称呼，可追加一句话术。默认只填草稿，自动发送需另行开启。",
+  "icons": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "沟通开场助手",
+    "default_icon": { "16": "icon-16.png", "32": "icon-32.png" },
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.zhipin.com/web/geek/*"],
+      "js": ["core.js", "content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}

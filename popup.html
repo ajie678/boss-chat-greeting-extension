@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>沟通开场助手</title>
+  <link rel="icon" href="icon-32.png">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+  <header><div class="brand"><img width="29" height="29" alt="" src="icon-128.png">沟通开场助手</div></header>
+  <main id="app" inert>
+    <div id="controls"></div>
+    <button type="button" class="primary" id="manage">管理话术和偏好 <svg class="icon" aria-hidden="true"><use href="icons.svg#arrow"/></svg></button>
+  </main>
+  <div class="save-line"><span id="status" role="status" data-state="loading">正在读取…</span><button class="link" id="retry" type="button" hidden>重试</button></div>
+  <script src="core.js"></script>
+  <script src="settings.js"></script>
+  <script src="ui.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

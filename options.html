@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>开场设置 · 沟通开场助手</title>
+  <link rel="icon" href="icon-32.png">
+  <link rel="stylesheet" href="ui.css">
+</head>
+<body class="options">
+  <header class="mast"><div class="wrap">
+    <div class="brand"><img width="32" height="32" alt="" src="icon-128.png">沟通开场助手</div>
+    <a id="help" href="使用说明.html" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="icons.svg#help"/></svg>使用说明</a>
+  </div></header>
+  <main class="wrap">
+    <header class="intro">
+      <div><h1>开场设置</h1><p>设置点击「立即沟通」后使用的称呼和开场话术。</p></div>
+      <div class="save-line"><span id="status" role="status" data-state="loading">正在读取…</span><button class="link" id="retry" type="button" hidden>重试</button></div>
+    </header>
+    <p id="editing-elsewhere" role="status" hidden>另一个设置页正在编辑话术。关闭那个页面后，即可在这里编辑。</p>
+    <div class="layout" id="app" inert>
+      <aside id="controls"></aside>
+      <section class="panel library" aria-labelledby="library-heading" inert>
+        <div class="library-head">
+          <div><h2 id="library-heading">话术库</h2><span id="count"></span></div>
+          <button id="add" class="primary" type="button"><svg class="icon" aria-hidden="true"><use href="icons.svg#add"/></svg>添加话术</button>
+        </div>
+        <div id="random-tools" hidden>
+          <span>偏好越高，抽中的机会越大。每次只抽一句。</span>
+          <button class="link" type="button" id="equal" title="只重置抽取偏好，保留正文和勾选状态"><svg class="icon" aria-hidden="true"><use href="icons.svg#equal"/></svg>恢复等权</button>
+        </div>
+        <div id="phrase-list"></div>
+        <div class="empty" id="empty" hidden>
+          <div class="illustration" aria-hidden="true"><div class="paper"><svg class="icon" aria-hidden="true"><use href="icons.svg#edit"/></svg><b></b><b></b></div></div>
+          <h3>还没有话术</h3>
+          <p>点「添加话术」，写下称呼后想说的话。<br>不添加也可以继续只填称呼。</p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <span class="storage-note"><svg class="icon" aria-hidden="true"><use href="icons.svg#lock"/></svg>设置只保存在当前浏览器<span>·</span>v2.0.3</span>
+      <a href="https://blog.csdn.net/2302_79035550" target="_blank" rel="noopener noreferrer">作者的 CSDN 博客<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6m0-6-9 9m-1-8H5a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h13a1 1 0 0 0 1-1v-5"/></svg></a>
+    </footer>
+  </main>
+  <template id="phrase-template">
+    <article class="phrase-card">
+      <div class="row-head">
+        <label><input class="enabled" type="checkbox"><span class="number"></span></label>
+        <span class="row-note"></span>
+        <button class="icon-button remove" type="button" title="删除话术"><svg class="icon" aria-hidden="true"><use href="icons.svg#remove"/></svg></button>
+      </div>
+      <textarea rows="2" placeholder="例如，您好，我想了解一下这个岗位的工作内容。"></textarea>
+      <div class="row-foot" hidden>
+        <label>抽取偏好
+          <select class="preference">
+            <option value="1">普通</option><option value="2">偏好</option><option value="3">优先</option>
+          </select>
+        </label>
+        <span class="bar"><span></span></span><span class="probability"></span>
+      </div>
+    </article>
+  </template>
+  <dialog id="remove-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">删除这条话术？</h2>
+    <p id="to-delete"></p>
+    <div class="actions"><button id="cancel-delete" type="button">取消</button><button id="confirm-delete" class="danger" type="button">确认删除</button></div>
+  </dialog>
+  <script src="core.js"></script>
+  <script src="settings.js"></script>
+  <script src="ui.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
+
