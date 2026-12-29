@@ -292,7 +292,9 @@
 
   async function deliverIfEnabled(editor, name, message, honorific) {
     // Give the site's own framework one render turn to accept the input event.
-    await new Promise(resolve => setTimeout(resolve, 120));
+    // Add a random jitter so the send timing isn't a fixed, recognizable value.
+    const delay = 120 + Math.random() * 120;
+    await new Promise(resolve => setTimeout(resolve, delay));
     try {
       const latest = core.settingsFromStorage(
         await chrome.storage.local.get([core.STORAGE_KEYS.deliveryEnabled, core.STORAGE_KEYS.honorific])
