@@ -2,6 +2,8 @@
 
 一个基于 Manifest V3 的浏览器扩展：在 BOSS 直聘点击「立即沟通」进入聊天后，根据对方姓名自动在输入框填入称呼（可追加一句开场话术）。**默认只填草稿，不自动发送**；自动发送需手动开启并二次确认。
 
+> **⚠️ 重要提醒**：本扩展**不自动选岗、不自动投递简历**，推荐职位可能与个人意向不符；请逐条阅读职位描述，自主决定是否联系。
+
 > 本扩展与 BOSS 直聘无官方关联，仅用于个人非商业学习、研究与交流。
 > 项目仓库：<https://github.com/ajie678/boss-chat-greeting-extension>
 > GitCode 镜像：<https://gitcode.com/2302_79035550/boss-chat-greeting-extension>
