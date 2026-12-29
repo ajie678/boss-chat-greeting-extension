@@ -5,8 +5,8 @@
 > **⚠️ 重要提醒**：推荐职位可能与个人意向不符，为减少误投，本扩展**不自动选岗、不自动投递简历**；请逐条阅读职位描述，自主决定是否联系。
 
 > 本扩展与 BOSS 直聘无官方关联，仅用于个人非商业学习、研究与交流。
-> 项目仓库：<https://github.com/ajie678/boss-chat-greeting-extension>
-> GitCode 镜像：<https://gitcode.com/2302_79035550/boss-chat-greeting-extension>
+> 项目仓库：<https://github.com/ajie678/boss-chat-greeting-extension>（主仓库，请优先使用）
+> GitCode 镜像：<https://gitcode.com/2302_79035550/boss-chat-greeting-extension>（自动同步自 GitHub）
 > CSDN 开源帖：<https://blog.csdn.net/2302_79035550/article/details/173230919>
 
 ## 功能特性
