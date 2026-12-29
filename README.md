@@ -4,6 +4,7 @@
 
 > 本扩展与 BOSS 直聘无官方关联，仅用于个人非商业学习、研究与交流。
 > 项目仓库：<https://github.com/ajie678/boss-chat-greeting-extension>
+> GitCode 镜像：<https://gitcode.com/2302_79035550/boss-chat-greeting-extension>
 
 ## 功能特性
 
