@@ -23,6 +23,7 @@
     fixedPhraseId: "bossGreetingFixedPhraseId",
     phrases: "bossGreetingPhrases",
     deliveryEnabled: "bossGreetingAutoSend",
+    restoreExpectation: "bossGreetingRestoreExpectation",
     honorific: "bossGreetingHonorific"
   });
 
@@ -52,6 +53,7 @@
       fixedPhraseId: String(source.fixedPhraseId ?? "").trim(),
       phrases,
       deliveryEnabled: source.deliveryEnabled === true,
+      restoreExpectation: source.restoreExpectation === true,
       honorific: normalizeHonorific(source.honorific)
     };
   }
@@ -63,6 +65,7 @@
       fixedPhraseId: source[STORAGE_KEYS.fixedPhraseId],
       phrases: source[STORAGE_KEYS.phrases],
       deliveryEnabled: source[STORAGE_KEYS.deliveryEnabled],
+      restoreExpectation: source[STORAGE_KEYS.restoreExpectation],
       honorific: source[STORAGE_KEYS.honorific]
     });
   }

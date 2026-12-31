@@ -20,6 +20,8 @@
         <label class="honorific-choice" for="honorific"><span>称呼后缀</span><input id="honorific" type="text" maxlength="12" autocomplete="off" placeholder="仅姓氏"><span class="small">留空只称姓</span></label>
         <label class="delivery-choice"><input type="checkbox" id="delivery-enabled"><span>点击「立即沟通」后自动发送</span></label>
         <p class="small delivery-warning" id="delivery-status"></p>
+        <label class="delivery-choice"><input type="checkbox" id="restore-expectation" aria-describedby="return-hint"><span>返回时恢复求职期望</span></label>
+        <p class="small" id="return-hint">从聊天页后退时，若回到「推荐」，自动切回沟通前选中的求职期望。</p>
       </section>
       <section class="panel preview" aria-labelledby="preview-title">
         <div class="row-head"><h2 id="preview-title">草稿预览</h2><button class="link" type="button" id="next" hidden>${randomIcon}换一句</button></div>
@@ -52,6 +54,7 @@
     for (const radio of modes) radio.checked = state.mode === radio.value;
     if (!composing && honorific.value !== state.honorific) honorific.value = state.honorific;
     byId("delivery-enabled").checked = state.deliveryEnabled;
+    byId("restore-expectation").checked = state.restoreExpectation;
     byId("delivery-status").textContent = state.deliveryEnabled
       ? "已开启，符合条件时会直接发送给招聘方。"
       : "当前只填草稿，由你确认发送。";
@@ -116,6 +119,7 @@
     honorific.addEventListener("compositionstart", () => { composing = true; });
     honorific.addEventListener("compositionend", () => { composing = false; saveHonorific(); });
     honorific.addEventListener("input", saveHonorific);
+    byId("restore-expectation").onchange = event => store.save({restoreExpectation: event.target.checked});
     byId("delivery-enabled").addEventListener("change", event => {
       const checkbox = event.currentTarget;
       if (!checkbox.checked) {

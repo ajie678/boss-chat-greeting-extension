@@ -104,7 +104,8 @@ aside { grid-area: 1 / 2; position: sticky; top: 18px; }
 .delivery-choice input { margin-top: 3px; }
 .delivery-warning { margin-top: 3px; font-size: 12px; }
 .modes:has(#delivery-enabled:checked) .delivery-warning { color: #a54321; }
-.popup .delivery-choice { margin-top: 10px; }
+.popup .delivery-choice { margin-top: 8px; }
+#return-hint { margin-top: 2px; font-size: 12px; }
 .popup .honorific-choice { grid-template-columns: auto minmax(60px, 85px) 1fr; gap: 6px; margin-top: 9px; }
 .popup .delivery-warning { margin-top: 1px; }
 #fixed-wrap label { font-size: 13px; color: var(--muted); }
@@ -136,7 +137,7 @@ dialog::backdrop { background: #10273066; }
 .popup .actions button { padding-inline: 10px; }
 .popup #controls { gap: 13px; }
 .popup .sample { margin: 7px 0; padding: 10px 12px; }
-.popup #preview-text { max-height: 70px; font-size: 14px; }
+.popup #preview-text { max-height: 48px; font-size: 14px; }
 .popup .preview .small { display: none; }
 .popup #manage { width: 100%; margin: 10px 0; }
 .popup .save-line { justify-content: center; font-size: 12px; }

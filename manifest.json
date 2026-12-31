@@ -16,7 +16,7 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://www.zhipin.com/web/geek/*"],
+      "matches": ["https://www.zhipin.com/*"],
       "js": ["core.js", "content.js"],
       "run_at": "document_idle"
     }

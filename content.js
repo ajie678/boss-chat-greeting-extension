@@ -8,17 +8,112 @@
 
   if (!core) return;
 
-  function isChatPage() {
-    return /^\/web\/geek\/chat(?:\/|$)/u.test(location.pathname);
+  function isChatPage(path = location.pathname) {
+    return /^\/web\/geek\/chat(?:\/|$)/u.test(path);
   }
 
   function normalizeText(value) {
     return String(value ?? "").replace(/\s+/gu, " ").trim();
   }
 
+  // Match the visible expectation links, never a job card or the add/edit button.
+  const RETURN_KEY = "__boss_greeting_return";
+  const preference = core.STORAGE_KEYS.restoreExpectation;
+  const jobsPage = () => /^\/web\/geek\/jobs\/?$/.test(location.pathname);
+  let restoreEnabled = false;
+  let restoreTimer;
+
+  function expectationTabs() {
+    const links = [...document.querySelectorAll('a[href="javascript:;"], a[href="javascript:void(0)"], [role="tab"]:not(a)')];
+    const start = links.findIndex(a => a.innerText.trim() === "推荐" && isVisible(a));
+    if (start < 0) return [];
+    const tabs = [];
+    for (const link of links.slice(start)) {
+      if (!isVisible(link)) continue;
+      const label = normalizeText(link.innerText).replace(/([)）]).*…$/, "$1");
+      if (link !== links[start] && !/^.{1,80}[(（][^()（）]{1,24}[)）]$/.test(label)) break;
+      tabs.push({link, label});
+    }
+    return tabs;
+  }
+
+  function selectedTab(tabs) {
+    const marked = tabs.filter(({link}) => link.matches('[aria-selected="true"],[aria-current="true"]') ||
+      /(?:^|[\s_-])(active|selected|current|cur|on)(?:$|[\s_-])/i.test(link.className));
+    if (marked.length) return marked.length === 1 ? marked[0] : null;
+    // The selected link in the dark header is teal, the others are white.
+    const colored = tabs.filter(({link}) => {
+      const [r,g,b] = getComputedStyle(link).color.match(/\d+/g).map(Number);
+      return g > r + 25 && b > r + 25;
+    });
+    return colored.length === 1 ? colored[0] : null;
+  }
+
+  function rememberExpectation() {
+    const entry = window.navigation?.currentEntry;
+    if (!restoreEnabled || !entry || !jobsPage()) return;
+    const tabs = expectationTabs();
+    const selected = selectedTab(tabs);
+    if (!selected || selected === tabs[0]) return;
+    sessionStorage.setItem(RETURN_KEY, JSON.stringify({key: entry.key, label: selected.label}));
+  }
+
+  function cancelReturn() {
+    clearTimeout(restoreTimer);
+    restoreTimer = null;
+    try { sessionStorage.removeItem(RETURN_KEY); } catch { /* storage unavailable */ }
+  }
+
+  function restoreOnBack() {
+    if (!jobsPage()) return;
+    const nav = window.navigation;
+    const entry = nav.currentEntry;
+    const next = nav.entries()[entry.index + 1];
+    if (!next?.url || !isChatPage(new URL(next.url).pathname)) return;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(RETURN_KEY));
+      if (!saved || saved.key !== entry.key) return;
+      cancelReturn();
+      clearPendingClick();
+      stopWatching();
+      // A manual click cancels the timer even while the setting is loading.
+      const enabled = chrome.storage.local.get(preference).then(data => data[preference] === true, () => false);
+      let retries = 20;
+      async function check() {
+        const timer = restoreTimer;
+        if (!(await enabled) || timer !== restoreTimer) return;
+        if (!jobsPage() || nav.currentEntry.key !== entry.key) return;
+        const tabs = expectationTabs();
+        const current = selectedTab(tabs);
+        if (current && current !== tabs[0]) return;
+        const matches = tabs.slice(1).filter(t => t.label === saved.label);
+        if (current && matches.length === 1) {
+          restoreTimer = null;
+          matches[0].link.click();
+        } else if (retries-- > 0) restoreTimer = setTimeout(check, 250);
+      }
+      restoreTimer = setTimeout(check, 250);
+    } catch { /* If the preference cannot be read, leave the site untouched. */ }
+  }
+
+  if (window.navigation) {
+    chrome.storage.local.get(preference).then(data => {
+      restoreEnabled = data[preference] === true;
+    }).catch(() => {});
+    chrome.storage.onChanged.addListener((changes, area) => {
+      if (area !== "local" || !changes[preference]) return;
+      restoreEnabled = changes[preference].newValue === true;
+      if (!restoreEnabled) cancelReturn();
+    });
+    window.addEventListener("popstate", restoreOnBack);
+    window.addEventListener("pageshow", e => { if (e.persisted) restoreOnBack(); });
+    window.addEventListener("pagehide", () => clearTimeout(restoreTimer));
+  }
+
   function savePendingClick() {
     try {
       sessionStorage.setItem(PENDING_KEY, JSON.stringify({ createdAt: Date.now() }));
+      rememberExpectation();
     } catch {
       // If storage is unavailable, do nothing rather than risk affecting the page.
     }
@@ -61,12 +156,16 @@
   }
 
   document.addEventListener("click", (event) => {
-    if (isChatPage() || !event.isTrusted || event.button !== 0) return;
+    if (!event.isTrusted || event.button !== 0) return;
+    if (jobsPage() && (restoreEnabled || restoreTimer)) cancelReturn();
     if (findActionFromTarget(event.target)) {
       savePendingClick();
-      startWatching();
+      // On the chat page a newly opened conversation may take a moment to
+      // switch; wait briefly so we don't fill the previous conversation.
+      if (isChatPage()) setTimeout(startWatching, 300);
+      else startWatching();
     } else if (readPendingClick()) {
-      // A second action on the jobs page cancels a previous, abandoned jump.
+      // A second action cancels a previous, abandoned jump.
       clearPendingClick();
       stopWatching();
     }
@@ -371,6 +470,7 @@
     attemptFill();
   }
 
+  if (window.navigation && performance.getEntriesByType("navigation")[0]?.type === "back_forward") restoreOnBack();
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", startWatching, { once: true });
   } else {
