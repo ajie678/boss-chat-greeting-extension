@@ -156,16 +156,13 @@
   }
 
   document.addEventListener("click", (event) => {
-    if (!event.isTrusted || event.button !== 0) return;
+    if (isChatPage() || !event.isTrusted || event.button !== 0) return;
     if (jobsPage() && (restoreEnabled || restoreTimer)) cancelReturn();
     if (findActionFromTarget(event.target)) {
       savePendingClick();
-      // On the chat page a newly opened conversation may take a moment to
-      // switch; wait briefly so we don't fill the previous conversation.
-      if (isChatPage()) setTimeout(startWatching, 300);
-      else startWatching();
+      startWatching();
     } else if (readPendingClick()) {
-      // A second action cancels a previous, abandoned jump.
+      // A second action on the jobs page cancels a previous, abandoned jump.
       clearPendingClick();
       stopWatching();
     }
